@@ -64,7 +64,6 @@
   .nx-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .nx-phone--boleto { z-index: 2; top: auto; right: auto; left: 32px; bottom: 32px; width: 232px; height: 400px; border-width: 7px; border-radius: 32px; }
   .nx-phone--boleto img { object-position: 50% 60%; }
-  #contact .close__word { line-height: 1.05; }
   @media (max-width: 1279px) { .nx-phone { right: 32px; } .nx-phone--boleto { left: 16px; } }
   @media (max-width: 1023px) { .nx-phone { right: 0; left: 0; margin-inline: auto; top: 32px; } .nx-phone--boleto { display: none; } }
   @media (max-width: 639px) { .nx-phone { display: none; } .nx-phone--boleto { display: block; left: 0; right: 0; margin-inline: auto; top: 16px; bottom: auto; height: calc(100% - 32px); max-height: 420px; } }
@@ -110,6 +109,71 @@
   #tu-sitio .nx-stats p.t-small { margin-top: var(--s-2); color: var(--ink); font-size: var(--t-body); line-height: 1.5; }
   @media (max-width: 1023px) { #tu-sitio .nx-browser { min-height: 360px; } }
   @media (max-width: 639px) { #tu-sitio .nx-stats { grid-template-columns: 1fr; gap: var(--s-4); } #tu-sitio .nx-browser { min-height: 260px; } }
+
+  /* ---------- letras del logo y de la palabra de cierre con su espacio ---------- */
+  .nx-logo { letter-spacing: 0; }
+
+  /* ---------- móvil: cada pantalla completa, sin recortes ---------- */
+  @media (max-width: 639px) {
+    #pasos .card--open > .panel, #funciones .card--open > .panel { --p-h: 0px; min-height: 0; padding: 20px; }
+    #pasos .panel > .stage, #funciones .panel > .stage { position: static; inset: auto; -webkit-mask: none; mask: none; }
+    #pasos .stage > .nx-shot, #funciones .stage > .nx-crop { position: relative; }
+    .nx-shot { left: auto; top: auto; margin: 0 auto; width: 190px; height: auto; aspect-ratio: 600 / 1298; border-bottom: 6px solid #06191c; border-radius: 28px; }
+    .nx-shot img { height: 100%; object-fit: cover; object-position: top; }
+    .nx-crop, .nx-faq-shot .nx-crop { inset: auto; width: 100%; aspect-ratio: 16 / 10; border: 1px solid rgba(11,43,48,.14); border-radius: 10px; }
+    .nx-crop img { position: static; width: 100%; height: 100%; object-fit: cover; object-position: left top; transform: none; }
+    .nx-faq-shot { height: auto; }
+    #panel .nx-browser__img { aspect-ratio: 2000 / 1250; }
+    #tu-sitio .nx-browser { height: auto; min-height: 0; align-self: start; }
+    #tu-sitio .grid.fill { flex: none; }
+    #tu-sitio { --hm: 1 !important; }
+    #tu-sitio .nx-browser__img { flex: none; aspect-ratio: 1600 / 1075; }
+    #tu-sitio .nx-browser__img img { object-fit: contain; }
+  }
+
+  /* ---------- pie de página ---------- */
+  .nx-footer { --action: #ffb547; --action-ink: #0b2b30; background: #0b2b30; color: #fff; padding: 96px 0 40px; }
+  .nx-cta { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; padding: 64px 64px 0; overflow: hidden; border-radius: 28px; background: #12393f; }
+  .nx-cta__text { padding-bottom: 64px; }
+  .nx-cta h2 { margin: 0; color: #fff; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.025em; max-width: 14ch; }
+  .nx-cta p { margin: 20px 0 0; color: #b9cbcd; font-size: 18px; line-height: 1.5; max-width: 34ch; }
+  .nx-cta__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 36px; }
+  .nx-cta__link { color: #fff; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 5px; }
+  .nx-cta__link:hover { text-decoration-color: #ffb547; }
+  .nx-cta__media { justify-self: center; width: 272px; height: 360px; overflow: hidden; border: 8px solid #06191c; border-bottom: 0; border-radius: 40px 40px 0 0; background: #fff; box-shadow: 0 -12px 40px rgba(0,0,0,.25); }
+  .nx-cta__media img { display: block; width: 100%; height: auto; }
+  .nx-foot { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding: 72px 0 56px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .nx-foot .nx-logo { color: #fff; font-size: 22px; text-decoration: none; }
+  .nx-foot__brand p { margin: 16px 0 0; color: #b9cbcd; line-height: 1.55; max-width: 30ch; }
+  .nx-foot h3 { margin: 0 0 16px; color: #8fa9ab; font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  .nx-foot ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .nx-foot ul a { color: #fff; text-decoration: none; }
+  .nx-foot ul a:hover { color: #ffb547; }
+  .nx-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; color: #8fa9ab; font-size: 13px; }
+  @media (max-width: 1023px) {
+    .nx-cta { grid-template-columns: 1fr; gap: 32px; padding: 48px 40px 0; }
+    .nx-cta__text { padding-bottom: 0; }
+    .nx-cta__media { width: 240px; height: 280px; }
+    .nx-foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nx-foot__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 639px) {
+    .nx-footer { padding: 64px 0 112px; }
+    .nx-cta { padding: 36px 24px 0; border-radius: 22px; }
+    .nx-cta p { font-size: 17px; }
+    .nx-cta__btns { flex-direction: column; align-items: stretch; gap: 20px; text-align: center; }
+    .nx-cta__media { width: 210px; height: 240px; border-width: 7px; border-radius: 34px 34px 0 0; }
+    .nx-foot { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding: 48px 0 36px; }
+    .nx-legal { flex-direction: column; }
+  }
+
+  /* ---------- portada en móvil: el teléfono entero ---------- */
+  @media (max-width: 639px) {
+    .hero--split .hero__media.nx-hero { min-height: 500px; }
+    .nx-hero .nx-phone { display: block; top: 28px; left: 0; right: 0; margin-inline: auto; width: 214px; height: auto; border-width: 7px; border-radius: 34px; }
+    .nx-hero .nx-phone img { height: auto; }
+    .nx-hero .nx-phone--boleto { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -315,30 +379,29 @@
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
+<footer class="nx-footer" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Mira Nexura con tus propios tours</h2><p class="t-lead">Te mostramos una reserva completa, del botón al QR, por WhatsApp.</p></div>
-        <a class="btn btn--primary" href="https://wa.me/523224006287?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Nexura">Agenda una demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">nexura</p>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <p class="footer__lede">Reservas y boletos con QR para agencias de tours, desde Puerto Vallarta.</p>
+    <div class="nx-cta">
+      <div class="nx-cta__text">
+        <h2 id="close-h">Mira Nexura con tus propios tours</h2>
+        <p>Te mostramos por WhatsApp una reserva completa, del botón «Reservar» al boleto QR.</p>
+        <div class="nx-cta__btns">
+          <a class="btn btn--primary" href="https://wa.me/523224006287?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Nexura">Agenda una demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="nx-cta__link" href="#pasos">Ver los 3 pasos</a>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Producto</h3><ul><li><a href="#pasos">Pasos</a></li><li><a href="#panel">Panel</a></li><li><a href="#funciones">Funciones</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Tu agencia</h3><ul><li><a href="#tu-sitio">Tu sitio</a></li><li><a href="#faq">Cobros</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Ayuda</h3><ul><li><a href="#faq">Preguntas</a></li><li><a href="#contact">Contacto</a></li></ul></div>
       </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Nexura</span>
-        <div class="socials"></div>
-        <span class="credits">Pantallas reales de Nexura con datos de demostración</span>
-      </div>
+      <div class="nx-cta__media" aria-hidden="true"><img src="img/pantallas/boleto-movil.webp" alt="" width="600" height="1992" loading="lazy"></div>
     </div>
+    <div class="nx-foot">
+      <div class="nx-foot__brand">
+        <a class="nx-logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3.5" fill="#FFB547"/><path d="M9 5v14" stroke="#0B2B30" stroke-width="1.6" stroke-dasharray="2 2"/></svg>nexura</a>
+        <p>Reservas y boletos con QR para agencias de tours. Hecho en Puerto Vallarta.</p>
+      </div>
+      <div class="nx-foot__col"><h3>Producto</h3><ul><li><a href="#pasos">Pasos</a></li><li><a href="#panel">Panel</a></li><li><a href="#funciones">Funciones</a></li></ul></div>
+      <div class="nx-foot__col"><h3>Tu agencia</h3><ul><li><a href="#tu-sitio">Tu sitio</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
+      <div class="nx-foot__col"><h3>Contacto</h3><ul><li><a href="https://wa.me/523224006287?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Nexura">WhatsApp</a></li><li><a href="https://wa.me/523224006287?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Nexura">Agenda una demo</a></li></ul></div>
+    </div>
+    <div class="nx-legal"><span>&copy; 2026 Nexura</span><span>Pantallas reales de Nexura con datos de demostración</span></div>
   </div>
 </footer>
 
